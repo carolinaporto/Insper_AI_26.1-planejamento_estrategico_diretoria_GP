@@ -13,11 +13,11 @@ const sections = [
   { id: 'intro', title: 'Introdução', icon: Home },
   { id: 'identidade', title: 'Identidade Organizacional', icon: Building2 },
   { id: 'estrutura', title: 'Estrutura da Diretoria', icon: Network },
-  { id: 'governanca', title: 'Governança e Operação', icon: Shield },
   { id: 'metas', title: 'Metas e OKRs', icon: Target },
   { id: 'cultura', title: 'Clima e Cultura', icon: Heart },
   { id: 'desenvolvimento', title: 'Desenvolvimento Pessoal', icon: GraduationCap },
   { id: 'ps', title: 'Processo Seletivo', icon: UserPlus },
+  { id: 'governanca', title: 'Governança e Operação', icon: Shield },
   { id: 'riscos', title: 'Plano de Riscos', icon: AlertTriangle },
   { id: 'docs', title: 'Documentos', icon: FileText },
 ];
@@ -329,7 +329,7 @@ const GovernancaSection = () => (
             <td>Diretor área</td>
           </tr>
           <tr>
-            <td>3 reuniões sem enviar pauta (3h antecedência)</td>
+            <td>2 reuniões sem enviar pauta (3h antecedência)</td>
             <td style={{ textAlign: 'center' }}><span className="badge badge-warning">+1</span></td>
             <td>Diretor GP</td>
           </tr>
@@ -350,7 +350,7 @@ const GovernancaSection = () => (
           </tr>
           <tr>
             <td>Vazamento de informação confidencial</td>
-            <td style={{ textAlign: 'center' }}><span className="badge badge-danger">+3</span></td>
+            <td style={{ textAlign: 'center' }}><span className="badge badge-danger">Expulsão</span></td>
             <td>Diretoria + Pres.</td>
           </tr>
         </tbody>
@@ -365,6 +365,8 @@ const GovernancaSection = () => (
         { acao: 'Contribuição excepcional em projeto', pontos: -1, icon: '⭐' },
         { acao: 'Organização voluntária de capacitação para outra entidade', pontos: -1, icon: '🎉' },
         { acao: 'Prospecção de uma parceria/convidado externo importante', pontos: -1, icon: '🤝' },
+        { acao: 'Vencer o Hackathon', pontos: -1, icon: '💻' },
+        { acao: 'Vencer o Hackweek', pontos: -1, icon: '🚀' },
       ].map((item, i) => (
         <div key={i} className="card" style={{ background: '#d1fae5' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
@@ -398,7 +400,7 @@ const GovernancaSection = () => (
       <div className="card">
         <div className="card-header">
           <div className="card-icon" style={{ background: '#dbeafe' }}>📁</div>
-          <h4 className="card-title">Microsoft Teams</h4>
+          <h4 className="card-title">Microsoft Teams/SIGE</h4>
         </div>
         <div className="card-content">
           <ul>
@@ -420,6 +422,7 @@ const GovernancaSection = () => (
             <li>Repositórios de código</li>
             <li>Handouts e materiais</li>
             <li>Links organizados no Teams</li>
+          <p style={{paddingTop:'1rem'}}>Obs.: Responsabilidade do Diretor Acadêmico</p>
           </ul>
         </div>
       </div>
@@ -441,7 +444,7 @@ const MetasSection = () => {
       krs: [
         { 
           id: 'KR1.1', 
-          meta: '30% de candidatas mulheres inscritas no PS',
+          meta: '20% de candidatas mulheres inscritas no PS',
           baseline: '~12,7% em 25.2 (8 de 63 inscritos)',
           comoMedir: 'Formulário de inscrição do PS',
           frequencia: 'Única (fim das inscrições)',
@@ -455,7 +458,7 @@ const MetasSection = () => {
         },
         { 
           id: 'KR1.3', 
-          meta: '25% de membras ativas na entidade',
+          meta: '25% de membras na entidade',
           baseline: '12,5% (2 de 16 membros)',
           comoMedir: 'Planilha de membros ativos',
           frequencia: 'Mensal',
@@ -469,7 +472,7 @@ const MetasSection = () => {
     },
     {
       id: 2,
-      titulo: 'Elevar Retenção e Reduzir Evasão',
+      titulo: 'Elevar Retenção',
       descricao: 'Garantir que membros permaneçam engajados e ativos ao longo do semestre',
       emoji: '📈',
       cor: '#10b981',
@@ -484,7 +487,7 @@ const MetasSection = () => {
         },
         { 
           id: 'KR2.2', 
-          meta: 'Máximo 1 desligamento voluntário',
+          meta: 'Zero desligamentos voluntários',
           baseline: '1 desligamento voluntário em 25.2',
           comoMedir: 'Formulário de offboarding + registros',
           frequencia: 'Contínuo (quando ocorrer)',
@@ -852,7 +855,7 @@ const CulturaSection = () => (
         <div className="card-content">
           <span className="badge badge-purple">Semestral</span>
           <p style={{ marginTop: '0.5rem' }}>
-            Um sábado, 9h às 17h. Projeto de IA em 8h, em trios. 
+            Sábado e Domingo, powered by 'Empresa X'. 
             Mentores externos, votação e premiação simbólica.
           </p>
         </div>
@@ -864,10 +867,10 @@ const CulturaSection = () => (
           <h4 className="card-title">Hackweek</h4>
         </div>
         <div className="card-content">
-          <span className="badge badge-danger">Semestral (Maio)</span>
+          <span className="badge badge-danger">Semestral</span>
           <p style={{ marginTop: '0.5rem' }}>
             Uma semana de experimentação. Suspensão de 50% das atividades. 
-            Demo na sexta, votação e troféu.
+            Demo na sexta, votação e troféu. 
           </p>
         </div>
       </div>
@@ -943,7 +946,7 @@ const CulturaSection = () => (
         { titulo: 'Mente Brilhante', criterio: 'Maior contribuição acadêmica e intelectual', premio: '📚 Livro + redes', cor: '#dbeafe' },
         { titulo: 'Mão na Massa', criterio: 'Entrega excepcional em projetos práticos', premio: '🏆 Troféu + redes', cor: '#d1fae5' },
         { titulo: 'Revelação', criterio: 'Trainee com maior evolução no semestre', premio: '⭐ Menção + redes', cor: '#fce7f3' },
-        { titulo: 'Ponte de Ouro', criterio: 'Quem mais conectou pessoas e áreas', premio: '🤝 Reconhecimento + redes', cor: '#fed7aa' },
+        { titulo: 'Embaixador(a)', criterio: 'Quem mais conectou pessoas e áreas', premio: '🤝 Reconhecimento + redes', cor: '#fed7aa' },
       ].map((premio, i) => (
         <div key={i} className="card" style={{ background: premio.cor }}>
           <h4 style={{ fontWeight: 700, marginBottom: '0.5rem' }}>{premio.titulo}</h4>
@@ -986,16 +989,23 @@ const DesenvolvimentoSection = () => (
     </div>
 
     <div style={{ background: 'linear-gradient(135deg, #1e40af 0%, #06b6d4 100%)', color: 'white', padding: '2rem', borderRadius: '16px', marginBottom: '2rem' }}>
-      <h3 style={{ marginBottom: '1rem' }}>🤝 Sistema de Mentoria 26.1</h3>
+      <h3 style={{ marginBottom: '1rem' }}>🤝 Buddy System (Trainees) — 26.1</h3>
       <p style={{ opacity: 0.95 }}>
-        Em 26.1, o sistema de mentoria será focado nos <strong>trainees</strong>. Devido à baixa quantidade de membros (que já não precisam de mentoria), 
-        os mentores serão membros efetivos que acompanharão os trainees para aproximá-los da entidade, 
-        incentivar participação nos roles, discussões de papers e reuniões gerais.
+        Para 26.1, devido à quantidade de membros na entidade, o programa de acompanhamento será aplicado para os <strong>trainees</strong>. 
+        Ao se tornarem trainees, eles receberão um <strong>Buddy</strong> — um membro veterano que auxiliará no processo de integração 
+        e familiarização com a Insper AI. Os Buddies deverão incentivar os trainees a comparecer nos rolês mensais, hackathon e reuniões de discussão de papers.
       </p>
+      <div style={{ background: 'rgba(255,255,255,0.1)', padding: '1rem', borderRadius: '10px', marginTop: '1rem', marginBottom: '1rem' }}>
+        <p style={{ fontSize: '0.9rem', opacity: 0.95, margin: 0 }}>
+          💡 <strong>Por que "Buddy System"?</strong> O termo "mentor/mentorado" passa a ideia de hierarquia. 
+          Na verdade, o Buddy é apenas um veterano disponível para ajudar — uma relação de parceria, não de subordinação. 
+          Se o experimento for bem-sucedido, implementaremos o Buddy System para trainees em todos os semestres.
+        </p>
+      </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem', marginTop: '1.5rem' }}>
         <div style={{ background: 'rgba(255,255,255,0.15)', padding: '1rem', borderRadius: '10px', textAlign: 'center' }}>
           <div style={{ fontSize: '1.5rem', fontWeight: 800 }}>1:2</div>
-          <div style={{ fontSize: '0.85rem', opacity: 0.9 }}>Mentor : Trainees</div>
+          <div style={{ fontSize: '0.85rem', opacity: 0.9 }}>Buddy : Trainees</div>
         </div>
         <div style={{ background: 'rgba(255,255,255,0.15)', padding: '1rem', borderRadius: '10px', textAlign: 'center' }}>
           <div style={{ fontSize: '1.5rem', fontWeight: 800 }}>1x</div>
@@ -1009,10 +1019,10 @@ const DesenvolvimentoSection = () => (
     </div>
 
     <div className="accordion">
-      <Accordion title="Processo de Matching" icon={Users} defaultOpen>
+      <Accordion title="Processo de Matching (Buddies)" icon={Users} defaultOpen>
         <ul>
           <li>Realizado pelo Diretor(a) de GP <strong>com auxílio de LLMs</strong> para evitar vieses</li>
-          <li>Baseado nas respostas dos formulários de trainees e mentores</li>
+          <li>Baseado nas respostas dos formulários de trainees e Buddies</li>
           <li>LLM analisa compatibilidades de interesses, disponibilidade e perfil</li>
           <li>Alocação compartilhada na primeira semana do período trainee</li>
           <li>Primeiro encontro em até 5 dias após a alocação</li>
@@ -1024,12 +1034,12 @@ const DesenvolvimentoSection = () => (
         <ul>
           <li>O que deseja desenvolver durante o período trainee?</li>
           <li>Quais áreas da Insper AI mais te interessam?</li>
-          <li>Perfil de mentor ideal (mais técnico, mais acolhedor, etc.)?</li>
+          <li>Perfil de Buddy ideal (mais técnico, mais acolhedor, etc.)?</li>
           <li>Disponibilidade para encontros?</li>
         </ul>
       </Accordion>
 
-      <Accordion title="Formulário de Alocação - Mentores (Membros)" icon={User}>
+      <Accordion title="Formulário de Alocação - Buddies (Membros)" icon={User}>
         <ul>
           <li>O que se sente confortável em ajudar trainees?</li>
           <li>Áreas de expertise na entidade?</li>
@@ -1044,7 +1054,7 @@ const DesenvolvimentoSection = () => (
         <ul>
           <li>O que você mais gostou na Insper AI?</li>
           <li>O que poderia ter sido melhor?</li>
-          <li>Como foi sua experiência com seu mentor?</li>
+          <li>Como foi sua experiência com seu Buddy/Mentor?</li>
           <li>Você indicaria a Insper AI para colegas? (NPS)</li>
           <li>Gostaria de participar do grupo Alumni?</li>
         </ul>
@@ -1457,11 +1467,11 @@ function App() {
           <IntroSection />
           <IdentidadeSection />
           <EstruturaSection />
-          <GovernancaSection />
           <MetasSection />
           <CulturaSection />
           <DesenvolvimentoSection />
           <PSSection />
+          <GovernancaSection />
           <RiscosSection />
           <DocsSection />
           
